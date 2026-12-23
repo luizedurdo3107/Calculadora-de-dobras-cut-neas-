@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de dobras cutâneas</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Avaliação antropométrica profissional</p>
+      <h1>Calculadora de dobras cutâneas</h1>
+      <p>Jackson e Pollock · Protocolo de 7 dobras para adultos</p>
+    </header>
+    <div class="layout">
+      <form id="formulario" autocomplete="off">
+        <section>
+          <h2>Dados da avaliação</h2>
+          <div class="grid">
+            <label>Sexo utilizado pelo protocolo
+              <select name="sexo" required>
+                <option value="">Selecione</option>
+                <option value="masculino">Masculino</option>
+                <option value="feminino">Feminino</option>
+              </select>
+            </label>
+            <label>Idade (anos)
+              <input name="idade" type="number" min="18" max="61" step="1" placeholder="Ex.: 35" required>
+            </label>
+          </div>
+        </section>
+        <section>
+          <h2>Medidas das dobras</h2>
+          <p class="muted">Insira as medidas aferidas pela profissional, em milímetros.</p>
+          <div class="grid" id="medidas">
+            <label>Peitoral <span class="unit"><input name="peitoral" type="number" step="any" required><span>mm</span></span></label>
+            <label>Axilar média <span class="unit"><input name="axilar" type="number" step="any" required><span>mm</span></span></label>
+            <label>Tricipital <span class="unit"><input name="tricipital" type="number" step="any" required><span>mm</span></span></label>
+            <label>Subescapular <span class="unit"><input name="subescapular" type="number" step="any" required><span>mm</span></span></label>
+            <label>Abdominal <span class="unit"><input name="abdominal" type="number" step="any" required><span>mm</span></span></label>
+            <label>Suprailíaca <span class="unit"><input name="suprailiaca" type="number" step="any" required><span>mm</span></span></label>
+            <label>Coxa <span class="unit"><input name="coxa" type="number" step="any" required><span>mm</span></span></label>
+          </div>
+        </section>
+        <div class="actions">
+          <button type="submit">Calcular</button>
+          <button type="reset" class="secondary">Limpar campos</button>
+        </div>
+        <p id="erro" class="error" role="alert" hidden></p>
+      </form>
+      <aside>
+        <h2>Resultado da avaliação</h2>
+        <p class="muted">Estimativa, não diagnóstico.</p>
+        <div class="result" aria-live="polite">
+          <span>Percentual de gordura estimado</span>
+          <strong id="percentual">—</strong>
+        </div>
+        <dl>
+          <div><dt>Soma das dobras</dt><dd id="soma">—</dd></div>
+          <div><dt>Densidade corporal</dt><dd id="densidade">—</dd></div>
+        </dl>
+        <p id="status" class="muted" aria-live="polite">Preencha todos os campos para calcular automaticamente.</p>
+        <p class="notice" id="aviso" hidden></p>
+        <div class="note">
+          <h3>Sobre esta estimativa</h3>
+          <p>Uso de apoio à avaliação de adultos por profissional habilitado. As equações foram estudadas em homens de 18–61 anos e mulheres de 18–55 anos. A técnica de medição e a adequação do protocolo influenciam o resultado.</p>
+          <p>O sistema não armazena os dados e não classifica o resultado em faixas.</p>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      Referências:
+      <a href="https://pubmed.ncbi.nlm.nih.gov/14748950/" target="_blank" rel="noopener noreferrer">Jackson e Pollock (1978)</a> ·
+      <a href="https://pubmed.ncbi.nlm.nih.gov/7402053/" target="_blank" rel="noopener noreferrer">Jackson, Pollock e Ward (1980)</a> ·
+      <a href="https://www.cdc.gov/nchs/data/misc/assessphacc.pdf#page=143" target="_blank" rel="noopener noreferrer">CDC/NCHS (quadro 8)</a> ·
+      <a href="https://doi.org/10.1186/s42358-022-00241-8" target="_blank" rel="noopener noreferrer">Conversão de Siri</a>
+    </footer>
+  </main>
+</body>
+</html>
